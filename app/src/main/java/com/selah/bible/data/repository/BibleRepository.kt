@@ -149,7 +149,7 @@ class BibleRepository(
                     translationId = translation.id,
                     bookNumber = matchedBook.bookNumber,
                     chapter = parsedRef.chapter,
-                    verseStart = parsedRef.verseStart,
+                    verseStart = parsedRef.verseStart ?: 1,
                     verseEnd = parsedRef.verseEnd ?: parsedRef.verseStart
                 )
                 results += refRows.map { it.toSearchResult(translation.code, isReferenceMatch = true) }
